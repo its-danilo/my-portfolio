@@ -244,8 +244,8 @@ const copy: Localized<typeof en> = {
 };
 
 const related: RelatedProject[] = [
-  { title: { en: 'Room Camera', pt: 'Câmera do quarto' }, text: { en: 'the camera the night clock listens to', pt: 'a câmera que o relógio da noite escuta' }, href: '/camera' },
-  { title: 'TVBox Lab', text: { en: 'the home server that wakes this PC over Wi-Fi', pt: 'o servidor de casa que acorda este PC pelo Wi-Fi' }, href: '/tvbox-lab' },
+  { title: { en: 'Room Camera', pt: 'Câmera do quarto' }, text: { en: 'the camera the night clock listens to', pt: 'a câmera que o relógio da noite escuta' }, href: '/smart-home#camera' },
+  { title: 'TVBox Lab', text: { en: 'the home server that wakes this PC over Wi-Fi', pt: 'o servidor de casa que acorda este PC pelo Wi-Fi' }, href: '/smart-home#servidor' },
   { title: 'OpenAurum', text: { en: 'the app behind the keyboard LEDs', pt: 'o app por trás dos LEDs do teclado' }, href: 'https://github.com/its-danilo/openaurum' },
 ];
 

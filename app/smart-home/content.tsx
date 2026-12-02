@@ -4,23 +4,34 @@ import CaseNav from '@/components/case-nav';
 import Footer from '@/components/footer';
 import RelatedProjects, { type RelatedProject } from '@/components/related-projects';
 import { useLanguage, type Localized } from '@/lib/i18n';
+import CameraSection from './camera-section';
+import ServerSection from './server-section';
 
 const stack = ['Python', 'Tuya LAN protocol 3.5', 'systemd', 'GTK 4', 'libadwaita', 'Kotlin', 'Jetpack Compose', 'Media3 ExoPlayer', 'Tailscale', 'iptables', 'go2rtc', 'Vosk', 'faster-whisper'];
 
 const related: RelatedProject[] = [
-  { title: { en: 'Room Camera', pt: 'Câmera do quarto' }, text: { en: 'the camera side in depth: presence, reminders, voice assistant, reports', pt: 'o lado da câmera em detalhe: presença, lembretes, assistente de voz, relatórios' }, href: '/camera' },
   { title: { en: '3D Room', pt: 'Quarto 3D' }, text: { en: 'the playable twin of the room, whose lamp switches the real bulb', pt: 'o gêmeo jogável do quarto, cuja luminária acende a lâmpada de verdade' }, href: '/room-3d' },
-  { title: 'TVBox Lab', text: { en: 'the home server that runs the camera and reaches the bulb when the PC is off', pt: 'o servidor de casa que roda a câmera e alcança a lâmpada com o PC desligado' }, href: '/tvbox-lab' },
-];
+  { title: { en: 'My Desktop', pt: 'Meu Desktop' }, text: { en: 'the PC that runs the bulb service and does the heavy camera work', pt: 'o PC que roda o serviço da lâmpada e faz o trabalho pesado da câmera' }, href: '/desktop' },
+]
 
 const en = {
   category: 'Smart home / Full-stack IoT',
   intro:
-    'The smart devices of my bedroom, joined into one system I control from my desktop, my phone and my voice. A Wi-Fi bulb, a pan-and-tilt camera and the PC itself feed one service, which follows a light curve through the day, respects the hours when my grandmother sleeps in the room and runs automations I write myself, like "when the movie starts, dim to my Film color". Everything runs at home, with no cloud.',
+    'Everything smart in my home, joined into one system I control from my desktop, my phone and my voice. A Wi-Fi bulb, a pan-and-tilt camera and the PC itself feed one service, which follows a light curve through the day, respects the hours when my grandmother sleeps in the room and runs automations I write myself, like "when the movie starts, dim to my Film color". Underneath, a TV box turned home server runs the camera, filters the DNS and wakes the PC, and a Pico W board watches the box from outside. Everything runs at home, with no cloud.',
   originTitle: 'Why one project',
   origin:
-    'It started as two separate things: the room camera, and a cheap RGB bulb I wanted to control without the vendor app. Each grew its own service and its own phone app, and they kept needing each other: the camera knows when I leave home, the bulb should turn off when I do. So I merged them. One service owns the bulb, the camera service shares what it sees, and one PC app and one Android app show both, side by side.',
+    'It started as two separate things: the room camera, and a cheap RGB bulb I wanted to control without the vendor app. Each grew its own service and its own phone app, and they kept needing each other: the camera knows when I leave home, the bulb should turn off when I do. So I merged them. One service owns the bulb, the camera service shares what it sees, and one PC app and one Android app show both, side by side. The home server under them and the board that watches it joined the same page and the same phone app.',
   flow: ['Bulb, camera and PC', 'Home service (Python)', 'Rules + automations', 'Local API', 'Desktop app · Android app · voice'],
+  sections: [
+    { id: 'lampada', label: 'The bulb' },
+    { id: 'camera', label: 'Room camera' },
+    { id: 'servidor', label: 'Home server' },
+    { id: 'pico', label: 'Pico W watchdog' },
+    { id: 'apps', label: 'The phone app' },
+  ],
+  bulbEyebrow: 'Smart lighting',
+  bulbTitle: 'The bulb',
+  bulbText: 'A cheap RGB bulb driven over the local network by a service on my PC, with no vendor app and no cloud.',
   note: 'The automations, favorites and states in these screenshots are made up. The code lives in private repositories; addresses, keys and the room itself are left out.',
   facts: [
     { value: '0', label: 'calls to any vendor cloud: the bulb is driven over the local network' },
@@ -39,11 +50,11 @@ const en = {
     'A rule is a trigger, the days it applies and an action. It can say how long it lasts, and a sentence in plain words shows what it will do before you save it.',
   phoneTitle: 'The Android app',
   phoneText:
-    'Kotlin and Jetpack Compose, painted with the same theme colors as the desktop. A side menu switches between the bulb and the full camera app: live view, recordings, reminders, reports and the voice assistant, with a home-screen shortcut to talk to it.',
+    'One Kotlin and Jetpack Compose app for the whole house, painted with the same theme colors as the desktop. Its side menu holds the bulb, the full camera app (live view, recordings, reminders, reports), the voice assistant and a home-server corner: the button that wakes the PC, the Pico W watchdog, and the DNS filter, the status page and the alert feed opened inside the app. When the PC is off, it talks to the bulb directly.',
   phoneShots: [
     { image: '/smart-home/cel-controle.webp', title: 'The bulb' },
-    { image: '/smart-home/cel-menu.webp', title: 'Bulb and camera, one menu away' },
-    { image: '/camera/app-vivo.webp', title: 'The camera, live' },
+    { image: '/smart-home/cel-menu.webp', title: 'The whole house, one menu away' },
+    { image: '/smart-home/cel-servidor.webp', title: 'Waking the PC, and the watchdog' },
     { image: '/camera/app-relatorios.webp', title: 'Morning summary' },
   ],
   partsTitle: 'How it works',
@@ -96,11 +107,21 @@ const copy: Localized<typeof en> = {
   pt: {
     category: 'Casa inteligente / IoT full-stack',
     intro:
-      'Os aparelhos inteligentes do meu quarto juntos num sistema só, que eu controlo pelo desktop, pelo celular e pela voz. Uma lâmpada Wi-Fi, uma câmera com giro e o próprio PC alimentam um serviço que segue uma curva de luz ao longo do dia, respeita o horário em que minha avó dorme no quarto e roda automações que eu mesmo escrevo, como "quando o filme começar, baixa para a minha cor Filme". Tudo roda em casa, sem nuvem.',
+      'Tudo o que é inteligente na minha casa junto num sistema só, que eu controlo pelo desktop, pelo celular e pela voz. Uma lâmpada Wi-Fi, uma câmera com giro e o próprio PC alimentam um serviço que segue uma curva de luz ao longo do dia, respeita o horário em que minha avó dorme no quarto e roda automações que eu mesmo escrevo, como "quando o filme começar, baixa para a minha cor Filme". Por baixo, uma TV box virou servidor de casa: roda a câmera, filtra o DNS e acorda o PC, e uma placa Pico W vigia a caixa de fora. Tudo roda em casa, sem nuvem.',
     originTitle: 'Por que um projeto só',
     origin:
-      'Começou como duas coisas separadas: a câmera do quarto e uma lâmpada RGB barata que eu queria controlar sem o app do fabricante. Cada uma ganhou seu serviço e seu app de celular, e uma vivia precisando da outra: a câmera sabe quando eu saio de casa, a lâmpada deveria apagar quando eu saio. Então juntei. Um serviço cuida da lâmpada, o serviço da câmera compartilha o que vê, e um app de PC e um app Android mostram os dois, lado a lado.',
+      'Começou como duas coisas separadas: a câmera do quarto e uma lâmpada RGB barata que eu queria controlar sem o app do fabricante. Cada uma ganhou seu serviço e seu app de celular, e uma vivia precisando da outra: a câmera sabe quando eu saio de casa, a lâmpada deveria apagar quando eu saio. Então juntei. Um serviço cuida da lâmpada, o serviço da câmera compartilha o que vê, e um app de PC e um app Android mostram os dois, lado a lado. O servidor de casa por baixo deles e a placa que o vigia entraram na mesma página e no mesmo app do celular.',
     flow: ['Lâmpada, câmera e PC', 'Serviço de casa (Python)', 'Regras + automações', 'API local', 'App do PC · app Android · voz'],
+    sections: [
+      { id: 'lampada', label: 'A lâmpada' },
+      { id: 'camera', label: 'Câmera do quarto' },
+      { id: 'servidor', label: 'Servidor de casa' },
+      { id: 'pico', label: 'Vigia Pico W' },
+      { id: 'apps', label: 'O app do celular' },
+    ],
+    bulbEyebrow: 'Iluminação inteligente',
+    bulbTitle: 'A lâmpada',
+    bulbText: 'Uma lâmpada RGB barata controlada pela rede local por um serviço no meu PC, sem app do fabricante e sem nuvem.',
     note: 'As automações, favoritas e estados destes prints são inventados. O código fica em repositórios privados; endereços, chaves e o próprio quarto ficaram de fora.',
     facts: [
       { value: '0', label: 'chamadas a nuvem de fabricante: a lâmpada é controlada pela rede local' },
@@ -119,11 +140,11 @@ const copy: Localized<typeof en> = {
       'Uma regra é um gatilho, os dias em que vale e uma ação. Ela pode dizer quanto tempo dura, e uma frase em palavras simples mostra o que vai acontecer antes de salvar.',
     phoneTitle: 'O app Android',
     phoneText:
-      'Kotlin e Jetpack Compose, pintado com as mesmas cores do tema do desktop. Um menu lateral troca entre a lâmpada e o app completo da câmera: ao vivo, gravações, lembretes, relatórios e o assistente de voz, com um atalho na tela inicial para falar com ele.',
+      'Um app só em Kotlin e Jetpack Compose para a casa toda, pintado com as mesmas cores do tema do desktop. O menu lateral tem a lâmpada, o app completo da câmera (ao vivo, gravações, lembretes, relatórios), o assistente de voz e um canto do servidor de casa: o botão que acorda o PC, o vigia Pico W e o filtro de DNS, a página de status e os alertas abertos dentro do app. Com o PC desligado, ele fala direto com a lâmpada.',
     phoneShots: [
       { image: '/smart-home/cel-controle.webp', title: 'A lâmpada' },
-      { image: '/smart-home/cel-menu.webp', title: 'Lâmpada e câmera a um menu' },
-      { image: '/camera/app-vivo.webp', title: 'A câmera, ao vivo' },
+      { image: '/smart-home/cel-menu.webp', title: 'A casa toda a um menu' },
+      { image: '/smart-home/cel-servidor.webp', title: 'Acordar o PC e o vigia' },
       { image: '/camera/app-relatorios.webp', title: 'Bom dia' },
     ],
     partsTitle: 'Como funciona',
@@ -219,6 +240,18 @@ export default function SmartHomeContent() {
           <p className="mt-6 max-w-3xl text-sm text-foreground/50">{t.note}</p>
         </header>
 
+        <nav className="mb-16 flex flex-wrap gap-2" aria-label="Sections">
+          {t.sections.map((sec) => (
+            <a
+              key={sec.id}
+              href={`#${sec.id}`}
+              className="px-3 py-1.5 rounded-full text-sm bg-terra/10 border border-terra/30 text-terra hover:bg-terra/20 transition-colors"
+            >
+              {sec.label}
+            </a>
+          ))}
+        </nav>
+
         <section className="mb-16 max-w-3xl">
           <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-4">{t.originTitle}</h2>
           <p className="text-lg text-foreground/70 leading-relaxed">{t.origin}</p>
@@ -235,7 +268,12 @@ export default function SmartHomeContent() {
           ))}
         </section>
 
-        <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-4">{t.desktopTitle}</h2>
+        <section id="lampada" className="scroll-mt-16">
+        <span className="text-sm font-medium text-terra mb-3 block">{t.bulbEyebrow}</span>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{t.bulbTitle}</h2>
+        <p className="max-w-3xl text-lg text-foreground/60 leading-relaxed mb-12">{t.bulbText}</p>
+
+        <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-4">{t.desktopTitle}</h3>
         <p className="max-w-3xl text-foreground/60 leading-relaxed mb-8">{t.desktopText}</p>
         <div className="mb-12 grid grid-cols-1 md:grid-cols-2 gap-6">
           {t.desktopShots.map((shot) => (
@@ -254,14 +292,29 @@ export default function SmartHomeContent() {
             <img src="/smart-home/pc-editor.webp" alt={t.editorTitle} width={1216} height={1016} loading="lazy" className="w-full h-auto block" />
           </div>
           <div className="md:col-span-2">
-            <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-4">{t.editorTitle}</h2>
+            <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-4">{t.editorTitle}</h3>
             <p className="text-foreground/60 leading-relaxed">{t.editorText}</p>
           </div>
         </section>
 
-        <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-4">{t.phoneTitle}</h2>
+        <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-8">{t.partsTitle}</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12">
+          {t.parts.map((part) => (
+            <section key={part.title}>
+              <h4 className="text-xl md:text-2xl font-semibold text-foreground mb-3">{part.title}</h4>
+              <p className="text-foreground/60 leading-relaxed">{part.text}</p>
+            </section>
+          ))}
+        </div>
+        </section>
+
+        <CameraSection />
+        <ServerSection />
+
+        <section id="apps" className="mt-28 scroll-mt-16">
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{t.phoneTitle}</h2>
         <p className="max-w-3xl text-foreground/60 leading-relaxed mb-8">{t.phoneText}</p>
-        <div className="mb-20 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {t.phoneShots.map((shot) => (
             <section key={shot.image}>
               <div className="premium-card border border-line/[0.1] shadow-xl shadow-scrim/10 mb-3 aspect-[9/20] overflow-hidden">
@@ -271,16 +324,7 @@ export default function SmartHomeContent() {
             </section>
           ))}
         </div>
-
-        <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-8">{t.partsTitle}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12">
-          {t.parts.map((part) => (
-            <section key={part.title}>
-              <h3 className="text-xl md:text-2xl font-semibold text-foreground mb-3">{part.title}</h3>
-              <p className="text-foreground/60 leading-relaxed">{part.text}</p>
-            </section>
-          ))}
-        </div>
+        </section>
 
         <RelatedProjects items={related} />
       </div>

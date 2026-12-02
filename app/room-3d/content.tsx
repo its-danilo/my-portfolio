@@ -8,7 +8,7 @@ import { useLanguage, type Localized } from '@/lib/i18n';
 const stack = ['Godot 4', 'GDScript', 'Blender (Python)', 'glTF', 'three.js', 'Python', 'numpy', 'ffmpeg', 'Hyprland', 'Bash'];
 
 const related: RelatedProject[] = [
-  { title: { en: 'Room Camera', pt: 'Câmera do quarto' }, text: { en: 'the sleep reports, the live view and the light the game mirrors', pt: 'os relatórios de sono, o ao vivo e a luz que o jogo espelha' }, href: '/camera' },
+  { title: { en: 'Room Camera', pt: 'Câmera do quarto' }, text: { en: 'the sleep reports, the live view and the light the game mirrors', pt: 'os relatórios de sono, o ao vivo e a luz que o jogo espelha' }, href: '/smart-home#camera' },
   { title: { en: 'My Desktop', pt: 'Meu Desktop' }, text: { en: 'the PC sensors and the phone remote the game uses to drive the TV', pt: 'os sensores do PC e o controle remoto que o jogo usa para comandar a TV' }, href: '/desktop' },
   { title: 'OpenAurum', text: { en: 'my keyboard app: the game shows the real color of the keys', pt: 'meu app do teclado: o jogo mostra a cor real das teclas' }, href: 'https://github.com/its-danilo/openaurum' },
 ];

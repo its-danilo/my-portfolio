@@ -1,19 +1,13 @@
 "use client";
 
-import CaseNav from '@/components/case-nav';
-import Footer from '@/components/footer';
-import RelatedProjects, { type RelatedProject } from '@/components/related-projects';
+// Room camera, a section of /smart-home (02/12: the old /camera page now redirects here).
 import { useLanguage, type Localized } from '@/lib/i18n';
 
-const stack = ['Python', 'go2rtc', 'ONVIF', 'Tailscale', 'WebGL', 'OpenCV', 'Piper TTS', 'Vosk', 'faster-whisper', 'YAMNet', 'GTK 4', 'Kotlin', 'Jetpack Compose', 'ffmpeg', 'systemd'];
+const cameraStack = ['Python', 'go2rtc', 'ONVIF', 'Tailscale', 'WebGL', 'OpenCV', 'Piper TTS', 'Vosk', 'faster-whisper', 'YAMNet', 'GTK 4', 'Kotlin', 'Jetpack Compose', 'ffmpeg', 'systemd'];
 
-const related: RelatedProject[] = [
-  { title: 'Smart Home', text: { en: 'the whole-room system the camera is part of, with the bulb and my own automations', pt: 'o sistema do quarto inteiro de que a câmera faz parte, com a lâmpada e as minhas automações' }, href: '/smart-home' },
-  { title: 'TVBox Lab', text: { en: 'the home server the camera service runs on', pt: 'o servidor de casa onde o serviço da câmera roda' }, href: '/tvbox-lab' },
-  { title: { en: 'My Desktop', pt: 'Meu Desktop' }, text: { en: 'the PC that does the heavy work and takes over if the box goes down', pt: 'o PC que faz o trabalho pesado e assume se a caixa cair' }, href: '/desktop' },
-];
 
 const en = {
+  title: 'Room camera',
   category: 'Smart home / Computer vision',
   intro:
     "A cheap Wi-Fi pan-and-tilt camera, mounted on the ceiling of a shared bedroom, turned into a private smart room. Everything the official app does still works, but through my own service, and on top of it I built more than a dozen features the app doesn't have, all running at home with no cloud.",
@@ -63,8 +57,8 @@ const en = {
       text: 'The service logs movement, light and comings and goings, and a daily job turns that into reports. The morning summary is built around one goal, being in bed by a set time: it shows whether last night made it, the current streak and record, and 7- and 30-night averages. Waking up for ten minutes or more is subtracted from the sleep time, and a night recording is scored with OpenCV and YAMNet for movement and sounds. A timelapse, one photo a minute, records the day.',
     },
     {
-      title: 'An Android app',
-      text: 'A Kotlin and Jetpack Compose app for when I am out: live view, talk, privacy, reminders, reports and a morning card with the sleep goal. A hold-to-talk button, also a home-screen shortcut, sends audio from the phone microphone to the voice assistant, much clearer than the 8 kHz camera mic, and the phone reads the answer aloud. Recordings stay on the PC and stream to the phone over Tailscale with range requests, so a long video can be skipped through without downloading it.',
+      title: 'On the phone',
+      text: 'The camera is a screen of the Smart Home Android app, one tap away in its side menu: live view, talk, privacy, reminders, reports and a morning card with the sleep goal. The voice assistant has its own entry in the same menu, a hold-to-talk button that sends the phone microphone, much clearer than the 8 kHz camera mic, and the phone reads the answer aloud. Recordings stay on the PC and stream to the phone over Tailscale with range requests, so a long video can be skipped through without downloading it.',
     },
     {
       title: 'Lights that mean something',
@@ -81,9 +75,10 @@ const en = {
   ],
 };
 
-const copy: Localized<typeof en> = {
+const cameraCopy: Localized<typeof en> = {
   en,
   pt: {
+    title: 'Câmera do quarto',
     category: 'Casa inteligente / Visão computacional',
     intro:
       'Uma câmera Wi-Fi barata, com giro e inclinação, presa no teto de um quarto compartilhado e transformada num quarto inteligente e privado. Tudo o que o app oficial faz continua funcionando, mas pelo meu próprio serviço, e por cima dele criei mais de uma dúzia de funções que o app não tem, todas rodando em casa, sem nuvem.',
@@ -133,8 +128,8 @@ const copy: Localized<typeof en> = {
         text: 'O serviço registra movimento, luz e idas e vindas, e uma tarefa diária transforma isso em relatórios. O resumo da manhã gira em torno de uma meta, estar deitado até um horário: mostra se a última noite cumpriu, a sequência atual e o recorde, e as médias de 7 e 30 noites. Levantar por dez minutos ou mais sai do tempo de sono, e uma gravação da noite é analisada com OpenCV e YAMNet para movimentos e sons. Um timelapse, com uma foto por minuto, registra o dia.',
       },
       {
-        title: 'Um app Android',
-        text: 'Um app em Kotlin e Jetpack Compose para quando estou fora: ao vivo, falar, privacidade, lembretes, relatórios e um card de bom dia com a meta de sono. Um botão de segurar e falar, também como atalho na tela inicial, manda o microfone do celular para o assistente de voz, bem mais claro que o microfone de 8 kHz da câmera, e o celular lê a resposta em voz alta. As gravações ficam no PC e vão para o celular pelo Tailscale com requisições por faixa, então dá para pular um vídeo longo sem baixar tudo.',
+        title: 'No celular',
+        text: 'A câmera é uma tela do app Android do Smart Home, a um toque no menu lateral: ao vivo, falar, privacidade, lembretes, relatórios e um card de bom dia com a meta de sono. O assistente de voz tem a própria entrada no mesmo menu, um botão de segurar e falar que manda o microfone do celular, bem mais claro que o microfone de 8 kHz da câmera, e o celular lê a resposta em voz alta. As gravações ficam no PC e vão para o celular pelo Tailscale com requisições por faixa, então dá para pular um vídeo longo sem baixar tudo.',
       },
       {
         title: 'Luzes que querem dizer algo',
@@ -205,140 +200,116 @@ const appPanels: { image: string; title: Localized }[] = [
   { image: '/camera/app-ajustes.webp', title: { en: 'Camera settings', pt: 'Ajustes da câmera' } },
 ];
 
-export default function CameraContent() {
+
+export default function CameraSection() {
   const { lang } = useLanguage();
-  const t = copy[lang];
+  const t = cameraCopy[lang];
 
   return (
-    <main className="relative min-h-screen bg-paper overflow-hidden">
-      <div className="absolute inset-0 dot-pattern pointer-events-none" />
+    <section id="camera" className="mt-28 scroll-mt-16">
+      <span className="text-sm font-medium text-terra mb-3 block">{t.category}</span>
+      <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">{t.title}</h2>
+      <p className="max-w-3xl text-lg text-foreground/60 leading-relaxed">{t.intro}</p>
 
-      <div className="relative z-10 max-w-5xl mx-auto px-6 lg:px-8 pt-16 pb-24">
-        <CaseNav />
-
-        <header className="mt-10 mb-16">
-          <span className="text-sm font-medium text-terra mb-4 block">{t.category}</span>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">{lang === 'pt' ? 'Câmera do quarto' : 'Room Camera'}</h1>
-          <p className="max-w-3xl text-lg text-foreground/60 leading-relaxed">{t.intro}</p>
-
-          <figure className="mt-10">
-            <div className="premium-card border border-line/[0.1] shadow-2xl shadow-scrim/20 overflow-hidden">
-              <video
-                src="/camera/tutorial.mp4"
-                poster="/camera/tutorial-poster.webp"
-                width={1380}
-                height={800}
-                autoPlay
-                muted
-                loop
-                playsInline
-                controls
-                preload="metadata"
-                className="w-full h-auto block"
-              />
-            </div>
-            <figcaption className="mt-3 text-sm text-foreground/50">{t.videoCaption}</figcaption>
-          </figure>
-
-          <div className="mt-8 flex flex-wrap items-center gap-2 text-sm text-foreground/60">
-            {t.flow.map((step, i) => (
-              <span key={step} className="inline-flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-line/[0.06] border border-line/[0.1] text-foreground/70">
-                  {step}
-                </span>
-                {i < t.flow.length - 1 && <span className="text-terra">→</span>}
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-8 flex flex-wrap gap-2">
-            {stack.map((tech) => (
-              <span
-                key={tech}
-                className="px-2.5 py-1 text-xs font-medium text-foreground/60 bg-line/[0.06] rounded-md border border-line/[0.1]"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-
-          <p className="mt-6 max-w-3xl text-sm text-foreground/50">{t.note}</p>
-        </header>
-
-        <section className="mb-16 max-w-3xl">
-          <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-4">{t.originTitle}</h2>
-          <p className="text-lg text-foreground/70 leading-relaxed">{t.origin}</p>
-        </section>
-
-        <section className="mb-20 grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {t.facts.map((fact) => (
-            <div key={fact.value} className="premium-card p-6">
-              <div className="relative z-10">
-                <p className="text-3xl font-bold text-terra mb-1">{fact.value}</p>
-                <p className="text-sm text-foreground/60">{fact.label}</p>
-              </div>
-            </div>
-          ))}
-        </section>
-
-        <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-8">{t.screensTitle}</h2>
-        <div className="mb-20 grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {screens.map((screen) => (
-            <section key={screen.image}>
-              <div className="premium-card border border-line/[0.1] shadow-xl shadow-scrim/10 mb-4">
-                <img
-                  src={screen.image}
-                  alt={screen.title[lang]}
-                  width={561}
-                  height={1227}
-                  loading="lazy"
-                  className="w-full h-auto block"
-                />
-              </div>
-              <h3 className="text-lg font-semibold text-foreground mb-1">{screen.title[lang]}</h3>
-              <p className="text-sm text-foreground/60 leading-relaxed">{screen.text[lang]}</p>
-            </section>
-          ))}
+      <figure className="mt-10">
+        <div className="premium-card border border-line/[0.1] shadow-2xl shadow-scrim/20 overflow-hidden">
+          <video
+            src="/camera/tutorial.mp4"
+            poster="/camera/tutorial-poster.webp"
+            width={1380}
+            height={800}
+            muted
+            loop
+            playsInline
+            controls
+            preload="metadata"
+            className="w-full h-auto block"
+          />
         </div>
+        <figcaption className="mt-3 text-sm text-foreground/50">{t.videoCaption}</figcaption>
+      </figure>
 
-        <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-4">{t.appTitle}</h2>
-        <p className="max-w-3xl text-foreground/60 leading-relaxed mb-8">{t.appText}</p>
-        <div className="mb-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {appWide.map((screen) => (
-            <section key={screen.image}>
-              <div className="premium-card border border-line/[0.1] shadow-xl shadow-scrim/10 mb-4">
-                <img src={screen.image} alt={screen.title[lang]} width={screen.w} height={screen.h} loading="lazy" className="w-full h-auto block" />
-              </div>
-              <h3 className="text-lg font-semibold text-foreground mb-1">{screen.title[lang]}</h3>
-              <p className="text-sm text-foreground/60 leading-relaxed">{screen.text[lang]}</p>
-            </section>
-          ))}
-        </div>
-        <div className="mb-20 grid grid-cols-2 md:grid-cols-4 gap-4">
-          {appPanels.map((screen) => (
-            <section key={screen.image}>
-              <div className="premium-card border border-line/[0.1] shadow-xl shadow-scrim/10 mb-3">
-                <img src={screen.image} alt={screen.title[lang]} width={420} height={960} loading="lazy" className="w-full h-auto block" />
-              </div>
-              <h3 className="text-sm font-semibold text-foreground">{screen.title[lang]}</h3>
-            </section>
-          ))}
-        </div>
-
-        <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-8">{t.extrasTitle}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12">
-          {t.parts.map((part) => (
-            <section key={part.title}>
-              <h3 className="text-xl md:text-2xl font-semibold text-foreground mb-3">{part.title}</h3>
-              <p className="text-foreground/60 leading-relaxed">{part.text}</p>
-            </section>
-          ))}
-        </div>
-
-        <RelatedProjects items={related} />
+      <div className="mt-8 flex flex-wrap items-center gap-2 text-sm text-foreground/60">
+        {t.flow.map((step, i) => (
+          <span key={step} className="inline-flex items-center gap-2">
+            <span className="px-3 py-1 rounded-full bg-line/[0.06] border border-line/[0.1] text-foreground/70">{step}</span>
+            {i < t.flow.length - 1 && <span className="text-terra">→</span>}
+          </span>
+        ))}
       </div>
 
-      <Footer />
-    </main>
+      <div className="mt-8 flex flex-wrap gap-2">
+        {cameraStack.map((tech) => (
+          <span key={tech} className="px-2.5 py-1 text-xs font-medium text-foreground/60 bg-line/[0.06] rounded-md border border-line/[0.1]">
+            {tech}
+          </span>
+        ))}
+      </div>
+
+      <p className="mt-6 max-w-3xl text-sm text-foreground/50">{t.note}</p>
+
+      <div className="mt-12 mb-12 max-w-3xl">
+        <h3 className="text-xl md:text-2xl font-semibold text-foreground mb-3">{t.originTitle}</h3>
+        <p className="text-lg text-foreground/70 leading-relaxed">{t.origin}</p>
+      </div>
+
+      <div className="mb-16 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {t.facts.map((fact) => (
+          <div key={fact.value} className="premium-card p-6">
+            <div className="relative z-10">
+              <p className="text-3xl font-bold text-terra mb-1">{fact.value}</p>
+              <p className="text-sm text-foreground/60">{fact.label}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-8">{t.screensTitle}</h3>
+      <div className="mb-16 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        {screens.map((screen) => (
+          <div key={screen.image}>
+            <div className="premium-card border border-line/[0.1] shadow-xl shadow-scrim/10 mb-4">
+              <img src={screen.image} alt={screen.title[lang]} width={561} height={1227} loading="lazy" className="w-full h-auto block" />
+            </div>
+            <h4 className="text-lg font-semibold text-foreground mb-1">{screen.title[lang]}</h4>
+            <p className="text-sm text-foreground/60 leading-relaxed">{screen.text[lang]}</p>
+          </div>
+        ))}
+      </div>
+
+      <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-4">{t.appTitle}</h3>
+      <p className="max-w-3xl text-foreground/60 leading-relaxed mb-8">{t.appText}</p>
+      <div className="mb-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+        {appWide.map((screen) => (
+          <div key={screen.image}>
+            <div className="premium-card border border-line/[0.1] shadow-xl shadow-scrim/10 mb-4">
+              <img src={screen.image} alt={screen.title[lang]} width={screen.w} height={screen.h} loading="lazy" className="w-full h-auto block" />
+            </div>
+            <h4 className="text-lg font-semibold text-foreground mb-1">{screen.title[lang]}</h4>
+            <p className="text-sm text-foreground/60 leading-relaxed">{screen.text[lang]}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mb-16 grid grid-cols-2 md:grid-cols-4 gap-4">
+        {appPanels.map((screen) => (
+          <div key={screen.image}>
+            <div className="premium-card border border-line/[0.1] shadow-xl shadow-scrim/10 mb-3">
+              <img src={screen.image} alt={screen.title[lang]} width={420} height={960} loading="lazy" className="w-full h-auto block" />
+            </div>
+            <h4 className="text-sm font-semibold text-foreground">{screen.title[lang]}</h4>
+          </div>
+        ))}
+      </div>
+
+      <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-8">{t.extrasTitle}</h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12">
+        {t.parts.map((part) => (
+          <div key={part.title}>
+            <h4 className="text-xl md:text-2xl font-semibold text-foreground mb-3">{part.title}</h4>
+            <p className="text-foreground/60 leading-relaxed">{part.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }

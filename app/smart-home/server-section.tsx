@@ -1,16 +1,10 @@
 "use client";
 
-import CaseNav from '@/components/case-nav';
-import Footer from '@/components/footer';
-import RelatedProjects, { type RelatedProject } from '@/components/related-projects';
+// Home server (TVBox Lab) and the Pico W watchdog, sections of /smart-home (02/12: /tvbox-lab now redirects here).
 import { useLanguage, type Localized } from '@/lib/i18n';
 
-const stack = ['Armbian (Debian 13)', 'AdGuard Home', 'Tailscale', 'Docker Compose', 'Vaultwarden', 'Gatus', 'Homer', 'ntfy', 'systemd', 'Bash', 'Python'];
+const serverStack = ['Armbian (Debian 13)', 'AdGuard Home', 'Tailscale', 'Docker Compose', 'Vaultwarden', 'Gatus', 'Homer', 'ntfy', 'systemd', 'Bash', 'Python'];
 
-const related: RelatedProject[] = [
-  { title: { en: 'Room Camera', pt: 'Câmera do quarto' }, text: { en: 'the camera service that runs on this box', pt: 'o serviço da câmera que roda nesta caixa' }, href: '/camera' },
-  { title: { en: 'My Desktop', pt: 'Meu Desktop' }, text: { en: 'the PC this box wakes over Wi-Fi', pt: 'o PC que esta caixa acorda pelo Wi-Fi' }, href: '/desktop' },
-];
 
 // Measured on the box with everything running (787 MB usable).
 const memory: { name: Localized; mb: number; note?: Localized }[] = [
@@ -24,6 +18,7 @@ const memory: { name: Localized; mb: number; note?: Localized }[] = [
 const free = 280;
 
 const en = {
+  title: 'Home server: TVBox Lab',
   category: 'Self-hosting / Linux',
   intro:
     "A home server built on a cheap Android TV box with 1 GB of RAM. I replaced Android with Linux and turned it into the house's DNS filter, private VPN, password vault, status monitor and a button that wakes my PC over Wi-Fi, running day and night on hardware that was headed for a drawer.",
@@ -70,15 +65,20 @@ const en = {
       text: 'A button on the box wakes my PC from suspend over Wi-Fi (WoWLAN), with no network cable. Getting it reliable took a udev rule and a watcher on the PC that re-arms wake-up after every resume, and raising the router’s group rekey interval, which was dropping the sleeping PC off the network.',
     },
     {
+      title: 'In the Smart Home app',
+      text: 'The phone app has a home-server corner in its side menu: the wake button with the PC state, the Pico W watchdog (is it alive, wake the PC through it when the box is down), and the AdGuard, Gatus and alert-feed pages opened inside the app, still only over Tailscale. The password vault stays in the Bitwarden app, one tap away.',
+    },
+    {
       title: 'A manual anyone can follow',
       text: 'The repository is a 14-chapter manual that rebuilds the whole setup from scratch, with the real configuration files and secrets swapped for examples. Every chapter ends with checks that prove the step worked, and a health-check script tells at any time whether everything is up.',
     },
   ],
 };
 
-const copy: Localized<typeof en> = {
+const serverCopy: Localized<typeof en> = {
   en,
   pt: {
+    title: 'Servidor de casa: TVBox Lab',
     category: 'Self-hosting / Linux',
     intro:
       'Um servidor caseiro montado numa TV box Android barata, com 1 GB de RAM. Troquei o Android por Linux e transformei a caixa no filtro de DNS da casa, VPN privada, cofre de senhas, monitor de status e num botão que acorda meu PC pelo Wi-Fi, rodando dia e noite num hardware que ia parar na gaveta.',
@@ -125,6 +125,10 @@ const copy: Localized<typeof en> = {
         text: 'Um botão na caixa acorda meu PC da suspensão pelo Wi-Fi (WoWLAN), sem cabo de rede. Deixar isso confiável exigiu uma regra udev e um vigia no PC que rearma o despertar depois de cada retomada, além de aumentar o intervalo de rekey de grupo do roteador, que estava derrubando da rede o PC adormecido.',
       },
       {
+        title: 'Dentro do app Smart Home',
+        text: 'O app do celular tem um canto do servidor de casa no menu lateral: o botão de acordar com o estado do PC, o vigia Pico W (se está viva, acordar o PC por ela quando a caixa cai) e as páginas do AdGuard, do Gatus e dos alertas abertas dentro do app, sempre só pelo Tailscale. O cofre de senhas fica no app do Bitwarden, a um toque.',
+      },
+      {
         title: 'Um manual que qualquer um consegue seguir',
         text: 'O repositório é um manual de 14 capítulos que reconstrói toda a montagem do zero, com os arquivos de configuração reais e os segredos trocados por exemplos. Cada capítulo termina com verificações que provam que o passo funcionou, e um script de checagem diz a qualquer momento se está tudo no ar.',
       },
@@ -132,48 +136,38 @@ const copy: Localized<typeof en> = {
   },
 };
 
-export default function TvboxLabContent() {
+
+export default function ServerSection() {
   const { lang } = useLanguage();
-  const t = copy[lang];
+  const t = serverCopy[lang];
 
   return (
-    <main className="relative min-h-screen bg-paper overflow-hidden">
-      <div className="absolute inset-0 dot-pattern pointer-events-none" />
+    <>
+      <section id="servidor" className="mt-28 scroll-mt-16">
+        <span className="text-sm font-medium text-terra mb-3 block">{t.category}</span>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">{t.title}</h2>
+        <p className="max-w-3xl text-lg text-foreground/60 leading-relaxed">{t.intro}</p>
 
-      <div className="relative z-10 max-w-5xl mx-auto px-6 lg:px-8 pt-16 pb-24">
-        <CaseNav />
+        <div className="mt-8 flex flex-wrap items-center gap-2 text-sm text-foreground/60">
+          {t.flow.map((step, i) => (
+            <span key={step} className="inline-flex items-center gap-2">
+              <span className="px-3 py-1 rounded-full bg-line/[0.06] border border-line/[0.1] text-foreground/70">{step}</span>
+              {i < t.flow.length - 1 && <span className="text-terra">→</span>}
+            </span>
+          ))}
+        </div>
 
-        <header className="mt-10 mb-16">
-          <span className="text-sm font-medium text-terra mb-4 block">{t.category}</span>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">TVBox Lab</h1>
-          <p className="max-w-3xl text-lg text-foreground/60 leading-relaxed">{t.intro}</p>
+        <div className="mt-8 flex flex-wrap gap-2">
+          {serverStack.map((tech) => (
+            <span key={tech} className="px-2.5 py-1 text-xs font-medium text-foreground/60 bg-line/[0.06] rounded-md border border-line/[0.1]">
+              {tech}
+            </span>
+          ))}
+        </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-2 text-sm text-foreground/60">
-            {t.flow.map((step, i) => (
-              <span key={step} className="inline-flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-line/[0.06] border border-line/[0.1] text-foreground/70">
-                  {step}
-                </span>
-                {i < t.flow.length - 1 && <span className="text-terra">→</span>}
-              </span>
-            ))}
-          </div>
+        <p className="mt-6 max-w-3xl text-sm text-foreground/50">{t.note}</p>
 
-          <div className="mt-8 flex flex-wrap gap-2">
-            {stack.map((tech) => (
-              <span
-                key={tech}
-                className="px-2.5 py-1 text-xs font-medium text-foreground/60 bg-line/[0.06] rounded-md border border-line/[0.1]"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-
-          <p className="mt-6 max-w-3xl text-sm text-foreground/50">{t.note}</p>
-        </header>
-
-        <section className="mb-20 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="mt-12 mb-16 grid grid-cols-1 sm:grid-cols-3 gap-4">
           {t.facts.map((fact) => (
             <div key={fact.value} className="premium-card p-6">
               <div className="relative z-10">
@@ -182,10 +176,10 @@ export default function TvboxLabContent() {
               </div>
             </div>
           ))}
-        </section>
+        </div>
 
-        <section className="mb-20 max-w-3xl">
-          <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-3">{t.memoryTitle}</h2>
+        <div className="mb-16 max-w-3xl">
+          <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-3">{t.memoryTitle}</h3>
           <p className="text-foreground/60 leading-relaxed mb-8">{t.memoryIntro}</p>
           <div className="premium-card p-6 md:p-8">
             <div className="relative z-10 flex flex-col gap-5">
@@ -216,20 +210,21 @@ export default function TvboxLabContent() {
               </div>
             </div>
           </div>
-        </section>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12">
           {t.parts.map((part) => (
-            <section key={part.title}>
-              <h2 className="text-xl md:text-2xl font-semibold text-foreground mb-3">{part.title}</h2>
+            <div key={part.title}>
+              <h3 className="text-xl md:text-2xl font-semibold text-foreground mb-3">{part.title}</h3>
               <p className="text-foreground/60 leading-relaxed">{part.text}</p>
-            </section>
+            </div>
           ))}
         </div>
+      </section>
 
-        <section id="pico" className="mt-24 scroll-mt-16">
+        <section id="pico" className="mt-28 scroll-mt-16">
           <span className="text-sm font-medium text-terra mb-3 block">{t.pico.eyebrow}</span>
-          <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-8">{t.pico.title}</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-8">{t.pico.title}</h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
             <div className="flex flex-col gap-4">
               {t.pico.text.map((para) => (
@@ -262,10 +257,6 @@ export default function TvboxLabContent() {
           </div>
         </section>
 
-        <RelatedProjects items={related} />
-      </div>
-
-      <Footer />
-    </main>
+    </>
   );
 }
