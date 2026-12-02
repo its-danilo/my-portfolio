@@ -8,6 +8,7 @@ import { useLanguage, type Localized } from '@/lib/i18n';
 const stack = ['Python', 'go2rtc', 'ONVIF', 'Tailscale', 'WebGL', 'OpenCV', 'Piper TTS', 'Vosk', 'faster-whisper', 'YAMNet', 'GTK 4', 'Kotlin', 'Jetpack Compose', 'ffmpeg', 'systemd'];
 
 const related: RelatedProject[] = [
+  { title: 'Smart Home', text: { en: 'the whole-room system the camera is part of, with the bulb and my own automations', pt: 'o sistema do quarto inteiro de que a câmera faz parte, com a lâmpada e as minhas automações' }, href: '/smart-home' },
   { title: 'TVBox Lab', text: { en: 'the home server the camera service runs on', pt: 'o servidor de casa onde o serviço da câmera roda' }, href: '/tvbox-lab' },
   { title: { en: 'My Desktop', pt: 'Meu Desktop' }, text: { en: 'the PC that does the heavy work and takes over if the box goes down', pt: 'o PC que faz o trabalho pesado e assume se a caixa cair' }, href: '/desktop' },
 ];

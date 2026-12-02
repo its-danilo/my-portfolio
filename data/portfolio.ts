@@ -111,6 +111,20 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: "15",
+    title: "Smart Home",
+    description: {
+      en: "My bedroom bulb, the room camera and the PC joined into one local-only system. A Python service drives the bulb over Tuya's encrypted LAN protocol, follows a light curve through the day, respects the hours when my grandmother sleeps in the room and runs \"when this, do that\" automations I write in the apps. A GTK 4 desktop app and an Android app show the bulb and the camera side by side, and the light keeps working with the PC off.",
+      pt: "A lâmpada do quarto, a câmera e o PC juntos num sistema só, todo local. Um serviço em Python controla a lâmpada pelo protocolo local criptografado da Tuya, segue uma curva de luz ao longo do dia, respeita o horário em que minha avó dorme no quarto e roda automações \"quando isso, faça aquilo\" que eu escrevo nos apps. Um app de PC em GTK 4 e um app Android mostram a lâmpada e a câmera lado a lado, e a luz continua funcionando com o PC desligado.",
+    },
+    category: { en: "Smart home / Full-stack IoT", pt: "Casa inteligente / IoT full-stack" },
+    image: "/smart-home-capa.webp",
+    technologies: ["Python", "GTK 4", "Kotlin", "Tuya LAN", "Tailscale"],
+    link: "/smart-home",
+    group: "home",
+    featured: true,
+  },
+  {
     id: "9",
     title: "Room Camera",
     description: {
@@ -122,7 +136,6 @@ export const projects: Project[] = [
     technologies: ["Python", "go2rtc", "OpenCV", "WebGL", "Whisper"],
     link: "/camera",
     group: "home",
-    featured: true,
   },
   {
     id: "11",
