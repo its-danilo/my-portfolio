@@ -58,7 +58,7 @@ const en = {
     },
     {
       title: 'On the phone',
-      text: 'The camera is a screen of the Smart Home Android app, one tap away in its side menu: live view, talk, privacy, reminders, reports and a morning card with the sleep goal. The voice assistant has its own entry in the same menu, a hold-to-talk button that sends the phone microphone, much clearer than the 8 kHz camera mic, and the phone reads the answer aloud. Recordings stay on the PC and stream to the phone over Tailscale with range requests, so a long video can be skipped through without downloading it.',
+      text: 'The camera is one of the devices of my room in the Smart Home Android app: live view, talk, privacy, reminders, reports, a morning card with the sleep goal and a review of the night. The voice assistant is a microphone button on the home screen, hold to talk, that sends the phone microphone, much clearer than the 8 kHz camera mic, and the phone reads the answer aloud. Recordings stay on the PC and stream to the phone over Tailscale with range requests, so a long video can be skipped through without downloading it.',
     },
     {
       title: 'Lights that mean something',
@@ -129,7 +129,7 @@ const cameraCopy: Localized<typeof en> = {
       },
       {
         title: 'No celular',
-        text: 'A câmera é uma tela do app Android do Smart Home, a um toque no menu lateral: ao vivo, falar, privacidade, lembretes, relatórios e um card de bom dia com a meta de sono. O assistente de voz tem a própria entrada no mesmo menu, um botão de segurar e falar que manda o microfone do celular, bem mais claro que o microfone de 8 kHz da câmera, e o celular lê a resposta em voz alta. As gravações ficam no PC e vão para o celular pelo Tailscale com requisições por faixa, então dá para pular um vídeo longo sem baixar tudo.',
+        text: 'A câmera é um dos aparelhos do meu quarto no app Android do Smart Home: ao vivo, falar, privacidade, lembretes, relatórios, um card de bom dia com a meta de sono e a revisão da noite. O assistente de voz é um botão de microfone na tela inicial, de segurar e falar, que manda o microfone do celular, bem mais claro que o microfone de 8 kHz da câmera, e o celular lê a resposta em voz alta. As gravações ficam no PC e vão para o celular pelo Tailscale com requisições por faixa, então dá para pular um vídeo longo sem baixar tudo.',
       },
       {
         title: 'Luzes que querem dizer algo',

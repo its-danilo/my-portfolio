@@ -14,6 +14,7 @@ const memory: { name: Localized; mb: number; note?: Localized }[] = [
   { name: { en: 'Vaultwarden', pt: 'Vaultwarden' }, mb: 31, note: { en: 'capped at 128 MB', pt: 'limite de 128 MB' } },
   { name: { en: 'Gatus', pt: 'Gatus' }, mb: 18, note: { en: 'capped at 96 MB', pt: 'limite de 96 MB' } },
   { name: { en: 'Wake-on-WLAN button', pt: 'Botão Wake-on-WLAN' }, mb: 15 },
+  { name: { en: 'Smart Home service', pt: 'Serviço do Smart Home' }, mb: 32 },
 ];
 const free = 280;
 
@@ -21,7 +22,7 @@ const en = {
   title: 'Home server: TVBox Lab',
   category: 'Self-hosting / Linux',
   intro:
-    "A home server built on a cheap Android TV box with 1 GB of RAM. I replaced Android with Linux and turned it into the house's DNS filter, private VPN, password vault, status monitor and a button that wakes my PC over Wi-Fi, running day and night on hardware that was headed for a drawer.",
+    "A home server built on a cheap Android TV box with 1 GB of RAM. I replaced Android with Linux and turned it into the house's DNS filter, private VPN, password vault, status monitor, the brain of the smart home above and a button that wakes my PC over Wi-Fi, running day and night on hardware that was headed for a drawer.",
   flow: ['Android TV box', 'Armbian on the eMMC', 'DNS for the house', 'Private VPN', 'Containers', 'Alerts on the phone'],
   note: 'The repository is private: it describes a real home network. This page leaves out every address, name and credential, and shows the parts that matter instead.',
   facts: [
@@ -66,7 +67,7 @@ const en = {
     },
     {
       title: 'In the Smart Home app',
-      text: 'The phone app has a home-server corner in its side menu: the wake button with the PC state, the Pico W watchdog (is it alive, wake the PC through it when the box is down), and the AdGuard, Gatus and alert-feed pages opened inside the app, still only over Tailscale. The password vault stays in the Bitwarden app, one tap away.',
+      text: 'The box also runs the Smart Home service itself, so the house keeps working with the PC off. In the phone app, the PC card has the button that wakes it, and an Admin tab opens the AdGuard, Gatus and alert-feed pages inside the app, over Tailscale or, at home, through a gate on the box that asks for a token. The password vault stays in the Bitwarden app.',
     },
     {
       title: 'A manual anyone can follow',
@@ -81,7 +82,7 @@ const serverCopy: Localized<typeof en> = {
     title: 'Servidor de casa: TVBox Lab',
     category: 'Self-hosting / Linux',
     intro:
-      'Um servidor caseiro montado numa TV box Android barata, com 1 GB de RAM. Troquei o Android por Linux e transformei a caixa no filtro de DNS da casa, VPN privada, cofre de senhas, monitor de status e num botão que acorda meu PC pelo Wi-Fi, rodando dia e noite num hardware que ia parar na gaveta.',
+      'Um servidor caseiro montado numa TV box Android barata, com 1 GB de RAM. Troquei o Android por Linux e transformei a caixa no filtro de DNS da casa, VPN privada, cofre de senhas, monitor de status, no cérebro da casa inteligente acima e num botão que acorda meu PC pelo Wi-Fi, rodando dia e noite num hardware que ia parar na gaveta.',
     flow: ['TV box Android', 'Armbian no eMMC', 'DNS da casa', 'VPN privada', 'Contêineres', 'Alertas no celular'],
     note: 'O repositório é privado: ele descreve uma rede doméstica real. Esta página deixa de fora todo endereço, nome e credencial, e mostra o que importa.',
     facts: [
@@ -126,7 +127,7 @@ const serverCopy: Localized<typeof en> = {
       },
       {
         title: 'Dentro do app Smart Home',
-        text: 'O app do celular tem um canto do servidor de casa no menu lateral: o botão de acordar com o estado do PC, o vigia Pico W (se está viva, acordar o PC por ela quando a caixa cai) e as páginas do AdGuard, do Gatus e dos alertas abertas dentro do app, sempre só pelo Tailscale. O cofre de senhas fica no app do Bitwarden, a um toque.',
+        text: 'A caixa também roda o próprio serviço do Smart Home, então a casa continua funcionando com o PC desligado. No app do celular, o cartão do PC tem o botão que o acorda, e uma aba Admin abre as páginas do AdGuard, do Gatus e dos alertas dentro do app, pelo Tailscale ou, em casa, por um portão na caixa que pede um token. O cofre de senhas fica no app do Bitwarden.',
       },
       {
         title: 'Um manual que qualquer um consegue seguir',
