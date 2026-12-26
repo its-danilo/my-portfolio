@@ -167,6 +167,19 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: "16",
+    title: "Dragole",
+    description: {
+      en: "A water reminder for Android where the bottle on the screen is the clock: it empties toward the next deadline, so one glance tells you if you are behind. You choose the bottle, the goal and your hours; the app spreads the day over what is left and recalculates at every bottle. Ignore it and the dragon gets more dramatic, from a polite question to fainting on stage. It works entirely offline, with no account, no server and no internet permission. In early testing.",
+      pt: "Um lembrete de água para Android em que a garrafa na tela é o relógio: ela esvazia até o próximo horário, e uma olhada basta para saber se você está atrasado. Você escolhe a garrafa, a meta e os seus horários; o app divide o dia pelo que falta e refaz a conta a cada garrafa. Se você ignora, o dragão fica mais dramático, de uma pergunta educada até desmaiar em cena. Funciona inteiro sem internet, sem conta, sem servidor e sem nem pedir a permissão de rede. Em fase inicial de testes.",
+    },
+    category: { en: "Mobile / Android", pt: "Mobile / Android" },
+    image: "/dragole-capa.webp",
+    technologies: ["Kotlin", "Jetpack Compose", "Exact alarms", "App widget"],
+    link: "/dragole",
+    group: "web",
+  },
+  {
     id: "4",
     title: "OpenAurum",
     description: {
