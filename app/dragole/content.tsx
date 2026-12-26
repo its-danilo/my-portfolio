@@ -13,6 +13,8 @@ const related: RelatedProject[] = [
   { title: 'Kinetree', text: { en: 'my other health app: calisthenics training as an RPG', pt: 'o meu outro app de saúde: treino de calistenia em forma de RPG' }, href: 'https://kinetree.vercel.app' },
 ];
 
+const GITHUB = 'https://github.com/its-danilo/dragole-app';
+
 // The public build only (dev.calos.dragole). A new version is a new file name, so nobody gets an old one from the cache.
 const APK = '/dragole/dragole-0.4.apk';
 
@@ -27,7 +29,7 @@ const en = {
   downloadInfo: 'Version 0.4 · 20 MB · Android 10 or newer · app in Portuguese',
   downloadHelp: 'It is not on the Play Store, so Android will ask you to allow installing apps from your browser.',
   flow: ['Bottle, goal and hours', 'Plan for the day', 'Exact alarms', 'Reminder with buttons', 'Bottle marked', 'New plan'],
-  note: 'In early testing (version 0.4), installed straight from an APK. The app is in Portuguese; the screens come from an emulator with made-up data. The code is in a private repository.',
+  note: 'In early testing (version 0.4), installed straight from an APK. The app is in Portuguese; the screens come from an emulator with made-up data. The code is open source, under the GPL-3.0:',
   facts: [
     { value: '0', label: 'internet permission: no account, no server, nothing leaves the phone except Android’s own backup' },
     { value: '1h30', label: 'the longest you go without at least a silent nudge between two bottles' },
@@ -77,7 +79,7 @@ const copy: Localized<typeof en> = {
     downloadInfo: 'Versão 0.4 · 20 MB · Android 10 ou mais novo',
     downloadHelp: 'Ele não está na Play Store, então o Android vai pedir para você permitir a instalação de apps pelo navegador.',
     flow: ['Garrafa, meta e horários', 'Plano do dia', 'Alarmes na hora exata', 'Aviso com botões', 'Garrafa marcada', 'Plano novo'],
-    note: 'Em fase inicial de testes (versão 0.4), instalado direto pelo APK. As telas são de um emulador, com dados inventados. O código fica em um repositório privado.',
+    note: 'Em fase inicial de testes (versão 0.4), instalado direto pelo APK. As telas são de um emulador, com dados inventados. O código é aberto, sob a GPL-3.0:',
     facts: [
       { value: '0', label: 'permissão de internet: sem conta, sem servidor, nada sai do celular além do backup do próprio Android' },
       { value: '1h30', label: 'é o máximo que se passa sem ao menos um toque silencioso entre duas garrafas' },
@@ -171,7 +173,12 @@ export default function DragoleContent() {
             ))}
           </div>
 
-          <p className="mt-6 max-w-3xl text-sm text-foreground/50">{t.note}</p>
+          <p className="mt-6 max-w-3xl text-sm text-foreground/50">
+            {t.note}{' '}
+            <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="text-terra hover:text-terra-2 transition-colors">
+              github.com/its-danilo/dragole-app ↗
+            </a>
+          </p>
         </header>
 
         <section className="mb-20 grid grid-cols-1 sm:grid-cols-3 gap-4">

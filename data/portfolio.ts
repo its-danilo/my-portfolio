@@ -176,7 +176,8 @@ export const projects: Project[] = [
     category: { en: "Mobile / Android", pt: "Mobile / Android" },
     image: "/dragole-capa.webp",
     technologies: ["Kotlin", "Jetpack Compose", "Exact alarms", "App widget"],
-    link: "/dragole",
+    link: "https://github.com/its-danilo/dragole-app",
+    github: "https://github.com/its-danilo/dragole-app",
     group: "web",
   },
   {
