@@ -1,5 +1,6 @@
 "use client";
 
+import { Download } from 'lucide-react';
 import CaseNav from '@/components/case-nav';
 import Footer from '@/components/footer';
 import RelatedProjects, { type RelatedProject } from '@/components/related-projects';
@@ -12,6 +13,9 @@ const related: RelatedProject[] = [
   { title: 'Kinetree', text: { en: 'my other health app: calisthenics training as an RPG', pt: 'o meu outro app de saúde: treino de calistenia em forma de RPG' }, href: 'https://kinetree.vercel.app' },
 ];
 
+// The public build only (dev.calos.dragole). A new version is a new file name, so nobody gets an old one from the cache.
+const APK = '/dragole/dragole-0.4.apk';
+
 // The real app, on a clean emulator with made-up data.
 const shots = ['/dragole/hoje.webp', '/dragole/historico.webp', '/dragole/ajustes.webp', '/dragole/abertura.webp'];
 
@@ -19,6 +23,9 @@ const en = {
   category: 'Mobile / Android',
   intro:
     'A water reminder for Android, for anyone. You say how big your bottle is, how many you want to drink and when you wake up and go to bed; a small dragon takes care of the rest. The bottle on the screen is the clock: it empties toward the next deadline, so one glance tells you whether yours should be lower by now.',
+  download: 'Download for Android',
+  downloadInfo: 'Version 0.4 · 20 MB · Android 10 or newer · app in Portuguese',
+  downloadHelp: 'It is not on the Play Store, so Android will ask you to allow installing apps from your browser.',
   flow: ['Bottle, goal and hours', 'Plan for the day', 'Exact alarms', 'Reminder with buttons', 'Bottle marked', 'New plan'],
   note: 'In early testing (version 0.4), installed straight from an APK. The app is in Portuguese; the screens come from an emulator with made-up data. The code is in a private repository.',
   facts: [
@@ -66,6 +73,9 @@ const copy: Localized<typeof en> = {
     category: 'Mobile / Android',
     intro:
       'Um app de lembrete de água para Android, para qualquer pessoa. Você diz o tamanho da garrafa, quantas quer beber e a que horas acorda e dorme; um dragãozinho cuida do resto. A garrafa na tela é o relógio: ela esvazia até o próximo horário, e uma olhada basta para saber se a sua já devia estar mais baixa.',
+    download: 'Baixar para Android',
+    downloadInfo: 'Versão 0.4 · 20 MB · Android 10 ou mais novo',
+    downloadHelp: 'Ele não está na Play Store, então o Android vai pedir para você permitir a instalação de apps pelo navegador.',
     flow: ['Garrafa, meta e horários', 'Plano do dia', 'Alarmes na hora exata', 'Aviso com botões', 'Garrafa marcada', 'Plano novo'],
     note: 'Em fase inicial de testes (versão 0.4), instalado direto pelo APK. As telas são de um emulador, com dados inventados. O código fica em um repositório privado.',
     facts: [
@@ -123,6 +133,15 @@ export default function DragoleContent() {
           <span className="text-sm font-medium text-terra mb-4 block">{t.category}</span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">Dragole</h1>
           <p className="max-w-3xl text-lg text-foreground/60 leading-relaxed">{t.intro}</p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href={APK} download className="btn-premium">
+              <Download className="w-4 h-4" />
+              {t.download}
+            </a>
+            <span className="text-sm text-foreground/60">{t.downloadInfo}</span>
+          </div>
+          <p className="mt-3 max-w-3xl text-sm text-foreground/50">{t.downloadHelp}</p>
 
           <figure className="mt-10">
             <div className="premium-card border border-line/[0.1] shadow-2xl shadow-scrim/20 overflow-hidden">
