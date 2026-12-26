@@ -12,6 +12,7 @@ const stack = ['Python', 'Tuya LAN protocol 3.5', 'Infrared (Gree, NEC, Samsung3
 const related: RelatedProject[] = [
   { title: { en: '3D Room', pt: 'Quarto 3D' }, text: { en: 'the playable twin of the room, whose lamp switches the real bulb', pt: 'o gêmeo jogável do quarto, cuja luminária acende a lâmpada de verdade' }, href: '/room-3d' },
   { title: { en: 'My Desktop', pt: 'Meu Desktop' }, text: { en: 'the PC the automations drive, and the reserve that takes the house over when the box is down', pt: 'o PC que as automações comandam, e a reserva que assume a casa quando a caixa cai' }, href: '/desktop' },
+  { title: 'Dragole', text: { en: 'the water reminder that opens from the water tank in the drawing', pt: 'o lembrete de água que se abre pela caixa d’água do desenho' }, href: '/dragole' },
 ]
 
 type Shot = { image: string; title: string; text: string };
@@ -19,44 +20,45 @@ type Shot = { image: string; title: string; text: string };
 const en = {
   category: 'Smart home / Full-stack IoT',
   intro:
-    'Everything smart in my home, joined into one system I control from my desktop, my phone and my voice. A Wi-Fi bulb, the air conditioners and TVs of three rooms, a pan-and-tilt camera and the PC itself feed one service, which runs on a TV box turned home server. It follows a light curve through the day, respects the hours when my grandmother sleeps in the room and runs automations I write myself, like "while the movie is on, dim the light, cool the room and send the sound to the TV, then put it all back". Everything runs at home, with no cloud.',
+    'Everything smart in my home, joined into one system I control from my desktop, my phone and my voice. Two Wi-Fi bulbs, the air conditioners and TVs of three rooms, a pan-and-tilt camera and the PC itself feed one service, which runs on a TV box turned home server. It follows a light curve through the day, respects the hours when my grandmother sleeps in the room and runs automations I write myself, like "while the movie is on, dim the light, cool the room and send the sound to the TV, then put it all back". Everything runs at home, with no cloud.',
   originTitle: 'Why one project',
   origin:
-    'It started as two separate things: the room camera, and a cheap RGB bulb I wanted to control without the vendor app. They kept needing each other (the camera knows when I leave home, the bulb should turn off when I do), so I merged them into one service and one app. Then a few infrared blasters brought in the air conditioners and the TVs of three rooms, and the apps were rebuilt around the house itself: a card per room, a tab per device, and automations that can touch any of them.',
-  flow: ['Bulb, ACs, TVs, camera, PC', 'Home service (Python, on the TV box)', 'Automations', 'Local API', 'Desktop app · Android app · voice'],
+    'It started as two separate things: the room camera, and a cheap RGB bulb I wanted to control without the vendor app. They kept needing each other (the camera knows when I leave home, the bulb should turn off when I do), so I merged them into one service and one app. Then a few infrared blasters brought in the air conditioners and the TVs of three rooms, and automations that can touch any of them. The last step was the look: the menus gave way to a drawing of the house itself.',
+  flow: ['Bulbs, ACs, TVs, camera, PC', 'Home service (Python, on the TV box)', 'Automations', 'Local API', 'Desktop app · Android app · voice'],
   sections: [
     { id: 'app', label: 'The app' },
     { id: 'automacoes', label: 'Automations' },
-    { id: 'lampada', label: 'The bulb' },
+    { id: 'lampada', label: 'The bulbs' },
     { id: 'ar-tv', label: 'AC and TV' },
     { id: 'camera', label: 'Room camera' },
     { id: 'servidor', label: 'Home server' },
     { id: 'pico', label: 'Pico W watchdog' },
     { id: 'apps', label: 'The phone app' },
   ],
-  note: 'The automations, favorites and states in the desktop screenshots are made up, served by a demo copy of the service. The code lives in private repositories; addresses, keys and the rooms themselves are left out.',
+  note: 'For privacy, the app screens come from the interactive prototype the apps were built from, with made-up data; the apps are in Portuguese. The code lives in private repositories; addresses, keys and the rooms themselves are left out.',
   facts: [
-    { value: '0', label: 'calls to any vendor cloud: the bulb, the ACs and the TVs are driven over the local network' },
+    { value: '0', label: 'calls to any vendor cloud: the bulbs, the ACs and the TVs are driven over the local network' },
     { value: '13 → 7', label: 'triggers and kinds of action (13 of them on the PC) for "when › if › do" automations' },
-    { value: '205', label: 'automated tests, run before every install on the box and on the PC' },
+    { value: '329', label: 'automated tests, run before every install on the box and on the PC' },
   ],
   appEyebrow: 'The desktop app',
-  appTitle: 'One app, room by room',
+  appTitle: 'The house, drawn in cross-section',
   appText:
-    'A native GTK 4 and libadwaita app that takes its colors from my desktop theme. The home screen is a card per room with the live state of each device, and a room is a tab per device. Each device got a face of its own instead of a list of settings: a thermostat dial for the AC, a remote for the TV.',
+    'A native GTK 4 and libadwaita app whose home screen is the house itself, cut open. Each room glows with the real color of its lamp, the TV lights up when it is on, the AC blows, and the sky follows the hour of the day. A sentence sums it all up: what is on, and where. Everything outside the light takes its colors from my desktop theme. I tried the idea first as an interactive prototype in plain HTML, covering every function the apps already had, and only then rebuilt them.',
   appShots: [
-    { image: '/smart-home/pc-casa.webp', title: 'The house', text: 'A card per room: what is on, at what temperature, and whether the camera is watching. A click opens the room.' },
-    { image: '/smart-home/pc-lampada.webp', title: 'The bulb', text: 'A live preview of the real color and brightness, who is in charge right now, the off timer, white and the night color.' },
-    { image: '/smart-home/pc-ar.webp', title: 'The air conditioner', text: 'A dial from 16 to 30°, round mode buttons, the last seven days of use with the kWh, the filter hours and shortcuts like "I’m going to sleep" and "cool it fast".' },
-    { image: '/smart-home/pc-tv.webp', title: 'The TV', text: 'A ring of arrows, the inputs by name, the energy-saving level, an off timer and an exact volume, since the TV can’t say what its volume is.' },
+    { image: '/smart-home/corte-pc-casa.webp', title: 'The house', text: 'The drawing is the menu: click a room and its controls open on the right. The lamp in the drawing has the color and brightness of the real one.' },
+    { image: '/smart-home/corte-pc-sala.webp', title: 'Light and scenes', text: 'The living room set for a movie. One tap for a whole mood, plus moving scenes and the ones I create.' },
+    { image: '/smart-home/corte-pc-ar.webp', title: 'Air conditioning', text: 'A ruler from 16 to 30°, mode and fan. Here “Freeze” is on in all three rooms, and the drawing blows cold air.' },
+    { image: '/smart-home/corte-pc-tvbox.webp', title: 'The TV box', text: 'A full remote for the living room’s Android box, which can also borrow the PC’s keyboard and mouse to type on the TV.' },
+    { image: '/smart-home/corte-pc-num.webp', title: 'Statistics', text: 'Hours of light, AC and TV, energy, sleep goals and the health of the home server, over a week, a month or a year.' },
+    { image: '/smart-home/corte-pc-auto.webp', title: 'Automations', text: 'Mine on the left, what the house already does by itself on the right, and what ran last.' },
   ] as Shot[],
   autoEyebrow: 'Automations',
   autoTitle: 'When › if › do, for the whole house',
   autoText:
     'One automation engine for every device. An automation has triggers, optional conditions and a list of steps that run in order, and a sentence in plain words shows what it will do before you save it.',
   autoShots: [
-    { image: '/smart-home/pc-automacoes.webp', title: 'My automations', text: 'Each with an on/off switch; button automations sit on top, and the last runs show every step and whether it worked.' },
-    { image: '/smart-home/pc-editor.webp', title: 'The editor', text: 'Name and days, then When, If and Do. "Test now" runs it on the real devices right away.' },
+    { image: '/smart-home/corte-pc-editor.webp', title: 'The editor', text: 'When, Only if and Do, in this order, with the whole automation written out as a sentence at the top.' },
   ] as Shot[],
   autoParts: [
     {
@@ -77,8 +79,8 @@ const en = {
     },
   ],
   bulbEyebrow: 'Smart lighting',
-  bulbTitle: 'The bulb',
-  bulbText: 'A cheap RGB bulb driven over the local network, with no vendor app and no cloud.',
+  bulbTitle: 'The bulbs',
+  bulbText: 'Two RGB bulbs, one in my room and one in the living room, driven over the local network with no vendor app and no cloud. Most of what follows was built for the one in my room, the harder case.',
   partsTitle: 'How it works',
   parts: [
     {
@@ -103,7 +105,11 @@ const en = {
     },
     {
       title: 'Voice, offline',
-      text: 'The offline voice assistant from the camera project controls the light too: "turn on the light", "dim it", "warmer", "good night". It only acts when called by name, and at night it only takes orders from the phone button, never from the room microphone.',
+      text: 'The offline voice assistant from the camera project controls the light too: "turn on the light", "dim it", "warmer", "good night". It only acts when called by name, and at night it takes no orders from the room microphone.',
+    },
+    {
+      title: 'Scenes, fades and the living room',
+      text: 'The living room bulb has its own curve, never dim, and comes on by itself at sunset. Both bulbs share one list of scenes, eight ready-made and the ones I create, some of them moving through colors. They also fade in and out: the living room bulb does it in its own firmware, and for the other one, which can’t, the service imitates it step by step.',
     },
   ],
   irEyebrow: 'Infrared, without the cloud',
@@ -145,16 +151,16 @@ const en = {
   ],
   phoneTitle: 'The Android app',
   phoneText:
-    'One Kotlin and Jetpack Compose app for the whole house, with a bottom bar for the house, the automations and an admin corner for the home server. The house screen mirrors the desktop: a card per room, and each device opens its own screen, the AC as a thermostat with the week’s use, the TV as a remote with a little LCD that shows the last command sent. The full camera app, the voice assistant and the button that wakes the PC live inside it too.',
+    'One Kotlin and Jetpack Compose app for the whole house, with the same drawing as the desktop. Tapping a room moves the camera into it, and dragging the scene up or down changes the light or the temperature. “Lights on” and “All ACs” sit on the first screen, and the full camera app and the button that wakes the PC live inside it too. The same code also builds a second, simpler app for my parents, with only the rooms and devices they use.',
   phoneShots: [
-    { image: '/smart-home/cel-casa.webp', title: 'The house' },
-    { image: '/smart-home/cel-quarto.webp', title: 'A room' },
-    { image: '/smart-home/cel-ar.webp', title: 'The thermostat' },
-    { image: '/smart-home/cel-tv.webp', title: 'The remote' },
+    { image: '/smart-home/corte-cel-dia.webp', title: 'The house, before sunset' },
+    { image: '/smart-home/corte-cel-quarto.webp', title: 'A room' },
+    { image: '/smart-home/corte-cel-ar.webp', title: 'Air conditioning' },
+    { image: '/smart-home/corte-cel-tv.webp', title: 'The remote' },
   ],
   trustTitle: 'Built to be trusted',
   trust:
-    'Every rule above has automated tests (205 so far), the installer runs them before replacing the running service on the box or on the PC, and each feature was checked on the real devices before it shipped. The API answers on a local socket, on Tailscale for my own devices only, and on the home network only with a token.',
+    'Every rule above has automated tests (329 so far), and the installer runs them before replacing the running service on the box or on the PC. The API answers on a local socket, on Tailscale for my own devices only, and on the home network only with a token.',
 };
 
 const copy: Localized<typeof en> = {
@@ -162,44 +168,45 @@ const copy: Localized<typeof en> = {
   pt: {
     category: 'Casa inteligente / IoT full-stack',
     intro:
-      'Tudo o que é inteligente na minha casa junto num sistema só, que eu controlo pelo desktop, pelo celular e pela voz. Uma lâmpada Wi-Fi, os ares-condicionados e as TVs de três cômodos, uma câmera com giro e o próprio PC alimentam um serviço que roda numa TV box transformada em servidor de casa. Ele segue uma curva de luz ao longo do dia, respeita o horário em que minha avó dorme no quarto e roda automações que eu mesmo escrevo, como "enquanto o filme estiver passando, baixa a luz, gela o quarto e manda o som para a TV, e depois volta tudo como estava". Tudo roda em casa, sem nuvem.',
+      'Tudo o que é inteligente na minha casa junto num sistema só, que eu controlo pelo desktop, pelo celular e pela voz. Duas lâmpadas Wi-Fi, os ares-condicionados e as TVs de três cômodos, uma câmera com giro e o próprio PC alimentam um serviço que roda numa TV box transformada em servidor de casa. Ele segue uma curva de luz ao longo do dia, respeita o horário em que minha avó dorme no quarto e roda automações que eu mesmo escrevo, como "enquanto o filme estiver passando, baixa a luz, gela o quarto e manda o som para a TV, e depois volta tudo como estava". Tudo roda em casa, sem nuvem.',
     originTitle: 'Por que um projeto só',
     origin:
-      'Começou como duas coisas separadas: a câmera do quarto e uma lâmpada RGB barata que eu queria controlar sem o app do fabricante. Uma vivia precisando da outra (a câmera sabe quando eu saio de casa, a lâmpada deveria apagar quando eu saio), então juntei as duas num serviço e num app. Depois, alguns emissores de infravermelho trouxeram os ares-condicionados e as TVs de três cômodos, e os apps foram refeitos em volta da própria casa: um cartão por cômodo, uma aba por aparelho e automações que mexem em qualquer um deles.',
-    flow: ['Lâmpada, ares, TVs, câmera, PC', 'Serviço de casa (Python, na TV box)', 'Automações', 'API local', 'App do PC · app Android · voz'],
+      'Começou como duas coisas separadas: a câmera do quarto e uma lâmpada RGB barata que eu queria controlar sem o app do fabricante. Uma vivia precisando da outra (a câmera sabe quando eu saio de casa, a lâmpada deveria apagar quando eu saio), então juntei as duas num serviço e num app. Depois, alguns emissores de infravermelho trouxeram os ares-condicionados e as TVs de três cômodos, e as automações passaram a mexer em qualquer um deles. O último passo foi o visual: os menus deram lugar a um desenho da própria casa.',
+    flow: ['Lâmpadas, ares, TVs, câmera, PC', 'Serviço de casa (Python, na TV box)', 'Automações', 'API local', 'App do PC · app Android · voz'],
     sections: [
       { id: 'app', label: 'O app' },
       { id: 'automacoes', label: 'Automações' },
-      { id: 'lampada', label: 'A lâmpada' },
+      { id: 'lampada', label: 'As lâmpadas' },
       { id: 'ar-tv', label: 'Ar e TV' },
       { id: 'camera', label: 'Câmera do quarto' },
       { id: 'servidor', label: 'Servidor de casa' },
       { id: 'pico', label: 'Vigia Pico W' },
       { id: 'apps', label: 'O app do celular' },
     ],
-    note: 'As automações, favoritas e estados dos prints do PC são inventados, servidos por uma cópia de demonstração do serviço. O código fica em repositórios privados; endereços, chaves e os próprios cômodos ficaram de fora.',
+    note: 'Por privacidade, as telas dos apps são do protótipo interativo que deu origem a eles, com dados inventados. O código fica em repositórios privados; endereços, chaves e os próprios cômodos ficaram de fora.',
     facts: [
-      { value: '0', label: 'chamadas a nuvem de fabricante: lâmpada, ares e TVs são controlados pela rede local' },
+      { value: '0', label: 'chamadas a nuvem de fabricante: lâmpadas, ares e TVs são controlados pela rede local' },
       { value: '13 → 7', label: 'gatilhos e tipos de ação (13 deles no PC) para automações "quando › se › faça"' },
-      { value: '205', label: 'testes automáticos, rodados antes de cada instalação na caixa e no PC' },
+      { value: '329', label: 'testes automáticos, rodados antes de cada instalação na caixa e no PC' },
     ],
     appEyebrow: 'O app do PC',
-    appTitle: 'Um app só, cômodo por cômodo',
+    appTitle: 'A casa, desenhada em corte',
     appText:
-      'Um app nativo em GTK 4 e libadwaita que pega as cores do tema do meu desktop. A tela inicial é um cartão por cômodo com o estado ao vivo de cada aparelho, e cada cômodo é uma aba por aparelho. Cada aparelho ganhou uma cara própria em vez de uma lista de ajustes: um termostato com dial para o ar, um controle remoto para a TV.',
+      'Um app nativo em GTK 4 e libadwaita cuja tela inicial é a própria casa, aberta em corte. Cada cômodo acende com a cor real da lâmpada dele, a TV brilha quando está ligada, o ar sopra e o céu acompanha a hora do dia. Uma frase resume tudo: o que está ligado, e onde. O que não é luz pega as cores do tema do meu desktop. Testei a ideia antes num protótipo interativo em HTML puro, com todas as funções que os apps já tinham, e só depois refiz os apps.',
     appShots: [
-      { image: '/smart-home/pc-casa.webp', title: 'A casa', text: 'Um cartão por cômodo: o que está ligado, em que temperatura e se a câmera está vigiando. Um clique abre o cômodo.' },
-      { image: '/smart-home/pc-lampada.webp', title: 'A lâmpada', text: 'Uma prévia ao vivo da cor e do brilho reais, quem manda agora, o timer de apagar, o branco e a cor da noite.' },
-      { image: '/smart-home/pc-ar.webp', title: 'O ar-condicionado', text: 'Um dial de 16 a 30°, modos em botões redondos, o uso dos últimos sete dias com os kWh, as horas do filtro e atalhos como "Vou dormir" e "Gelar rápido".' },
-      { image: '/smart-home/pc-tv.webp', title: 'A TV', text: 'Um anel de setas, as entradas pelo nome, o nível de economia de energia, um timer de desligar e o volume exato, já que a TV não diz qual é o volume dela.' },
+      { image: '/smart-home/corte-pc-casa.webp', title: 'A casa', text: 'O desenho é o menu: um clique num cômodo abre os controles dele à direita. A lâmpada do desenho tem a cor e o brilho da de verdade.' },
+      { image: '/smart-home/corte-pc-sala.webp', title: 'Luz e cenas', text: 'A sala pronta para um filme. Um toque troca o clima inteiro, e ainda há cenas que se movem e as que eu crio.' },
+      { image: '/smart-home/corte-pc-ar.webp', title: 'Ar-condicionado', text: 'Uma régua de 16 a 30°, modo e vento. Aqui o “Congelar” está ligado nos três cômodos, e o desenho sopra ar frio.' },
+      { image: '/smart-home/corte-pc-tvbox.webp', title: 'A TV box', text: 'Um controle completo para a caixa Android da sala, que também pega emprestados o teclado e o mouse do PC para escrever na TV.' },
+      { image: '/smart-home/corte-pc-num.webp', title: 'Estatísticas', text: 'Horas de luz, ar e TV, energia, metas de sono e a saúde do servidor de casa, por semana, mês ou ano.' },
+      { image: '/smart-home/corte-pc-auto.webp', title: 'Automações', text: 'As minhas à esquerda, o que a casa já faz sozinha à direita e o que rodou por último.' },
     ] as Shot[],
     autoEyebrow: 'Automações',
     autoTitle: 'Quando › se › faça, para a casa toda',
     autoText:
       'Um motor de automações só para todos os aparelhos. Uma automação tem gatilhos, condições opcionais e uma lista de passos que rodam em ordem, e uma frase em palavras simples mostra o que ela vai fazer antes de salvar.',
     autoShots: [
-      { image: '/smart-home/pc-automacoes.webp', title: 'As minhas automações', text: 'Cada uma com liga/desliga; as de botão ficam no topo, e as últimas execuções mostram cada passo e se deu certo.' },
-      { image: '/smart-home/pc-editor.webp', title: 'O editor', text: 'Nome e dias, depois Quando, Se e Faça. "Testar agora" roda nos aparelhos de verdade na hora.' },
+      { image: '/smart-home/corte-pc-editor.webp', title: 'O editor', text: 'Quando, Só se e Faça, nesta ordem, com a automação inteira escrita como uma frase no topo.' },
     ] as Shot[],
     autoParts: [
       {
@@ -220,8 +227,8 @@ const copy: Localized<typeof en> = {
       },
     ],
     bulbEyebrow: 'Iluminação inteligente',
-    bulbTitle: 'A lâmpada',
-    bulbText: 'Uma lâmpada RGB barata controlada pela rede local, sem app do fabricante e sem nuvem.',
+    bulbTitle: 'As lâmpadas',
+    bulbText: 'Duas lâmpadas RGB, uma no meu quarto e outra na sala, controladas pela rede local, sem app do fabricante e sem nuvem. Quase tudo abaixo nasceu para a do quarto, o caso mais difícil.',
     partsTitle: 'Como funciona',
     parts: [
       {
@@ -246,7 +253,11 @@ const copy: Localized<typeof en> = {
       },
       {
         title: 'Voz, offline',
-        text: 'O assistente de voz offline do projeto da câmera também controla a luz: "acende a luz", "luz fraquinha", "mais quente", "boa noite". Ele só age quando chamado pelo nome e, à noite, só aceita ordens pelo botão do celular, nunca pelo microfone do quarto.',
+        text: 'O assistente de voz offline do projeto da câmera também controla a luz: "acende a luz", "luz fraquinha", "mais quente", "boa noite". Ele só age quando chamado pelo nome e, à noite, não aceita ordens pelo microfone do quarto.',
+      },
+      {
+        title: 'Cenas, transições e a sala',
+        text: 'A lâmpada da sala tem a sua própria curva, nunca fraca, e acende sozinha no pôr do sol. As duas dividem uma lista de cenas, oito prontas e as que eu crio, algumas passeando pelas cores. Elas também acendem e apagam aos poucos: a da sala faz isso no próprio firmware e, na outra, que não sabe fazer, o serviço imita passo a passo.',
       },
     ],
     irEyebrow: 'Infravermelho, sem nuvem',
@@ -288,16 +299,16 @@ const copy: Localized<typeof en> = {
     ],
     phoneTitle: 'O app Android',
     phoneText:
-      'Um app só em Kotlin e Jetpack Compose para a casa toda, com uma barra embaixo para a casa, as automações e um canto de administração do servidor de casa. A tela da casa espelha o desktop: um cartão por cômodo, e cada aparelho abre a sua própria tela, o ar como um termostato com o uso da semana, a TV como um controle remoto com um visorzinho de LCD que mostra o último comando enviado. O app completo da câmera, o assistente de voz e o botão que acorda o PC também moram nele.',
+      'Um app só em Kotlin e Jetpack Compose para a casa toda, com o mesmo desenho do PC. Tocar num cômodo leva a câmera até ele, e arrastar a cena para cima ou para baixo muda a luz ou a temperatura. “Acender luzes” e “Todos os ares” ficam na primeira tela, e o app completo da câmera e o botão que acorda o PC também moram nele. O mesmo código gera ainda um segundo app, mais simples, para os meus pais, só com os cômodos e aparelhos que eles usam.',
     phoneShots: [
-      { image: '/smart-home/cel-casa.webp', title: 'A casa' },
-      { image: '/smart-home/cel-quarto.webp', title: 'Um cômodo' },
-      { image: '/smart-home/cel-ar.webp', title: 'O termostato' },
-      { image: '/smart-home/cel-tv.webp', title: 'O controle' },
+      { image: '/smart-home/corte-cel-dia.webp', title: 'A casa, antes do pôr do sol' },
+      { image: '/smart-home/corte-cel-quarto.webp', title: 'Um cômodo' },
+      { image: '/smart-home/corte-cel-ar.webp', title: 'O ar-condicionado' },
+      { image: '/smart-home/corte-cel-tv.webp', title: 'O controle' },
     ],
     trustTitle: 'Feito para dar confiança',
     trust:
-      'Cada regra acima tem testes automáticos (205 até agora), o instalador roda todos antes de trocar o serviço em execução na caixa ou no PC, e cada função foi conferida nos aparelhos de verdade antes de entrar. A API responde num socket local, pelo Tailscale só para os meus aparelhos e, na rede de casa, só com um token.',
+      'Cada regra acima tem testes automáticos (329 até agora), e o instalador roda todos antes de trocar o serviço em execução na caixa ou no PC. A API responde num socket local, pelo Tailscale só para os meus aparelhos e, na rede de casa, só com um token.',
   },
 };
 
@@ -305,7 +316,7 @@ function ShotCard({ shot }: { shot: Shot }) {
   return (
     <section>
       <div className="premium-card border border-line/[0.1] shadow-xl shadow-scrim/10 mb-4">
-        <img src={shot.image} alt={shot.title} width={1024} height={768} loading="lazy" className="w-full h-auto block" />
+        <img src={shot.image} alt={shot.title} width={1770} height={1170} loading="lazy" className="w-full h-auto block" />
       </div>
       <h4 className="text-lg font-semibold text-foreground mb-1">{shot.title}</h4>
       <p className="text-sm text-foreground/60 leading-relaxed">{shot.text}</p>
@@ -344,7 +355,7 @@ export default function SmartHomeContent() {
 
           <figure className="mt-10">
             <div className="premium-card border border-line/[0.1] shadow-2xl shadow-scrim/20 overflow-hidden">
-              <img src="/smart-home-capa.webp" alt="Smart Home" width={1600} height={1000} className="w-full h-auto block" />
+              <img src="/smart-home-corte-capa.webp" alt="Smart Home" width={1600} height={1000} className="w-full h-auto block" />
             </div>
           </figure>
 
@@ -414,7 +425,7 @@ export default function SmartHomeContent() {
           <span className="text-sm font-medium text-terra mb-3 block">{t.autoEyebrow}</span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{t.autoTitle}</h2>
           <p className="max-w-3xl text-lg text-foreground/60 leading-relaxed mb-10">{t.autoText}</p>
-          <div className="mb-14 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-10">
+          <div className="mb-14 max-w-3xl">
             {t.autoShots.map((shot) => <ShotCard key={shot.image} shot={shot} />)}
           </div>
           <Parts items={t.autoParts} />
@@ -452,7 +463,7 @@ export default function SmartHomeContent() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {t.phoneShots.map((shot) => (
             <section key={shot.image}>
-              <div className="premium-card border border-line/[0.1] shadow-xl shadow-scrim/10 mb-3 aspect-[9/20] overflow-hidden">
+              <div className="premium-card border border-line/[0.1] shadow-xl shadow-scrim/10 mb-3 aspect-[402/874] overflow-hidden">
                 <img src={shot.image} alt={shot.title} loading="lazy" className="w-full h-full object-cover object-top block" />
               </div>
               <h3 className="text-sm font-semibold text-foreground">{shot.title}</h3>

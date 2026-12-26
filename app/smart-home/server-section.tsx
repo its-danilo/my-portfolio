@@ -67,7 +67,7 @@ const en = {
     },
     {
       title: 'In the Smart Home app',
-      text: 'The box also runs the Smart Home service itself, so the house keeps working with the PC off. In the phone app, the PC card has the button that wakes it, and an Admin tab opens the AdGuard, Gatus and alert-feed pages inside the app, over Tailscale or, at home, through a gate on the box that asks for a token. The password vault stays in the Bitwarden app.',
+      text: 'The box also runs the Smart Home service itself, so the house keeps working with the PC off. In the phone app, my room has a tab with the button that wakes the PC, and the end of the Statistics page opens the AdGuard, Gatus and alert-feed pages inside the app, over Tailscale or, at home, through a gate on the box that asks for a token. The password vault stays in the Bitwarden app.',
     },
     {
       title: 'A manual anyone can follow',
@@ -127,7 +127,7 @@ const serverCopy: Localized<typeof en> = {
       },
       {
         title: 'Dentro do app Smart Home',
-        text: 'A caixa também roda o próprio serviço do Smart Home, então a casa continua funcionando com o PC desligado. No app do celular, o cartão do PC tem o botão que o acorda, e uma aba Admin abre as páginas do AdGuard, do Gatus e dos alertas dentro do app, pelo Tailscale ou, em casa, por um portão na caixa que pede um token. O cofre de senhas fica no app do Bitwarden.',
+        text: 'A caixa também roda o próprio serviço do Smart Home, então a casa continua funcionando com o PC desligado. No app do celular, o meu quarto tem uma aba com o botão que acorda o PC, e o fim das Estatísticas abre as páginas do AdGuard, do Gatus e dos alertas dentro do app, pelo Tailscale ou, em casa, por um portão na caixa que pede um token. O cofre de senhas fica no app do Bitwarden.',
       },
       {
         title: 'Um manual que qualquer um consegue seguir',

@@ -42,7 +42,7 @@ const en = {
     },
     {
       title: 'Spoken reminders',
-      text: 'Reminders for water, meals and bedtime are spoken through the camera speaker, with an optional heads-up minutes before. The voice is Piper, an offline text-to-speech model running on the PC, filtered for the 8 kHz speaker. The bedtime reminder speaks very quietly, so it never wakes anyone else in the room.',
+      text: 'Reminders for things like meals and bedtime are spoken through the camera speaker, with an optional heads-up minutes before. The voice is Piper, an offline text-to-speech model running on the PC, filtered for the 8 kHz speaker. The bedtime reminder speaks very quietly, so it never wakes anyone else in the room.',
     },
     {
       title: 'An offline voice assistant',
@@ -58,7 +58,7 @@ const en = {
     },
     {
       title: 'On the phone',
-      text: 'The camera is one of the devices of my room in the Smart Home Android app: live view, talk, privacy, reminders, reports, a morning card with the sleep goal and a review of the night. The voice assistant is a microphone button on the home screen, hold to talk, that sends the phone microphone, much clearer than the 8 kHz camera mic, and the phone reads the answer aloud. Recordings stay on the PC and stream to the phone over Tailscale with range requests, so a long video can be skipped through without downloading it.',
+      text: 'The camera is one of the devices of my room in the Smart Home Android app: live view, talk, privacy, reminders, reports, a morning card with the sleep goal and a review of the night. Recordings stay on the PC and stream to the phone over Tailscale with range requests, so a long video can be skipped through without downloading it.',
     },
     {
       title: 'Lights that mean something',
@@ -113,7 +113,7 @@ const cameraCopy: Localized<typeof en> = {
       },
       {
         title: 'Lembretes falados',
-        text: 'Lembretes de água, refeições e hora de dormir são falados pelo alto-falante da câmera, com um aviso opcional minutos antes. A voz é o Piper, um modelo de voz offline rodando no PC, filtrado para o alto-falante de 8 kHz. O lembrete de dormir fala bem baixinho, para nunca acordar quem já está dormindo no quarto.',
+        text: 'Lembretes como refeições e hora de dormir são falados pelo alto-falante da câmera, com um aviso opcional minutos antes. A voz é o Piper, um modelo de voz offline rodando no PC, filtrado para o alto-falante de 8 kHz. O lembrete de dormir fala bem baixinho, para nunca acordar quem já está dormindo no quarto.',
       },
       {
         title: 'Um assistente de voz offline',
@@ -129,7 +129,7 @@ const cameraCopy: Localized<typeof en> = {
       },
       {
         title: 'No celular',
-        text: 'A câmera é um dos aparelhos do meu quarto no app Android do Smart Home: ao vivo, falar, privacidade, lembretes, relatórios, um card de bom dia com a meta de sono e a revisão da noite. O assistente de voz é um botão de microfone na tela inicial, de segurar e falar, que manda o microfone do celular, bem mais claro que o microfone de 8 kHz da câmera, e o celular lê a resposta em voz alta. As gravações ficam no PC e vão para o celular pelo Tailscale com requisições por faixa, então dá para pular um vídeo longo sem baixar tudo.',
+        text: 'A câmera é um dos aparelhos do meu quarto no app Android do Smart Home: ao vivo, falar, privacidade, lembretes, relatórios, um card de bom dia com a meta de sono e a revisão da noite. As gravações ficam no PC e vão para o celular pelo Tailscale com requisições por faixa, então dá para pular um vídeo longo sem baixar tudo.',
       },
       {
         title: 'Luzes que querem dizer algo',
